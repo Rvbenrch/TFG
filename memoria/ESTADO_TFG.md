@@ -1,5 +1,5 @@
 # Estado vigente del TFG
-**Actualizado: 2 de diciembre de 2026**
+**Actualizado: 3 de diciembre de 2026**
 
 ## Objetivo
 Generar y evaluar documentos clínicos sintéticos oncológicos en español a partir de CANTEMIST; comparar modelos comerciales/locales y zero-shot, few-shot y RAG si son útiles. Centro: fidelidad clínica. Entregables: corpus trazable, pipeline Python reproducible y evaluación comparativa. PWA aparcada.
@@ -17,13 +17,13 @@ Generar y evaluar documentos clínicos sintéticos oncológicos en español a pa
 - La selección estratificada principal procesó 156 casos. El checkpoint contiene 54 aceptados únicos al incluir un caso aceptado que se transfirió desde un intento anterior; la ejecución principal registró 53 aceptaciones nuevas.
 - Claude verificó esos 54: 44 OK, 7 excluidos y 3 reestratificados. Tras la revisión: pulmón 17, otros 15, mama 11 y colorrectal 4 válidos.
 - El prefiltro v2 puede citar correctamente el órgano y asignar una categoría distinta; se añadió `scripts/discovery/check_primary_consistency.py` como control determinista posterior. El prompt permanece congelado.
-- El suplemento Ollama de mama/colorrectal (PID 876) fue lanzado en segundo plano con una cola de 383 candidatos. El resultado y las instrucciones siguientes se registrarán en `AVISOS_CLAUDE.md`; no se debe interrumpir ni ampliar la cola sin indicación.
+- PID 876 terminado: manifiesto finished, 18 aceptados brutos por estrato objetivo. TAREA 04 autoriza reanudar el mismo checkpoint hasta 26 y después intentar local dev en una cadena con avisos automáticos.
 - `REVISION_MUESTRA72.csv`, `VERIFICACION_CLAUDE_MUESTRA54.csv`, textos fuente, checkpoints y resultados caso por caso son locales. No se suben al repositorio público.
 
 ## Recursos pendientes
-- TAREA 03 paso 1: Rubén facilitó credencial temporal; preparado lanzamiento Gemini para los 10 dev, modelo gemini-3.1-flash-lite, sin cambiar prompt. Credencial solo en memoria.
+- Gemini dev terminado: 10/10 según aviso automático y confirmación de Claude. TAREA 04: local bloqueable por versión: script actual v0.5.46r6b35, no localizado v0.5.42r6b22; la cadena exige coincidencia exacta antes de ejecutar.
 - Decidir `llama3.1:8b` y `gemma2:9b` o `mistral:7b`, según hardware.
 - Tiempo de Rubén para revisar 20 fichas y luego 20–30 documentos. Revisión clínica experta (~30) depende de tutores.
 - Plan: `PLAN_ACCION_TFG.md` v2.0. Estimación: 296 h total, 268 h restantes; cálculo provisional, no registro horario.
 
-- Protocolo vigente: cada proceso en segundo plano escribe su aviso final con try/finally. Se prepara vigilante de PID 876. Pasos 4–5 de TAREA 03 cancelados por Claude; las salidas de los extractores se compararán con sus fichas de referencia. Esperar tras el aviso de lanzamiento.
+- Protocolo vigente: cada proceso en segundo plano escribe su aviso final con try/finally. Vigilante de PID 876 terminó y escribió aviso. Pasos 4–5 de TAREA 03 cancelados por Claude; las salidas de los extractores se compararán con sus fichas de referencia. Esperar tras el aviso de lanzamiento.
