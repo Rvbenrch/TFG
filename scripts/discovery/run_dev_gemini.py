@@ -3,9 +3,9 @@ import hashlib
 import json
 import os
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from zoneinfo import ZoneInfo
+CET = timezone(timedelta(hours=1))  # December run, Europe/Madrid
 
 import profile_cantemist_cases_gemini as profiler
 
@@ -21,7 +21,7 @@ def main():
         'status': 'running', 'model': profiler.MODEL_DEFAULT,
         'prompt_version': profiler.PROMPT_VERSION,
         'prompt_sha256': hashlib.sha256(profiler.PROMPT_TEMPLATE.encode()).hexdigest(),
-        'temperature': 0, 'started': datetime.now(ZoneInfo('Europe/Madrid')).isoformat(),
+        'temperature': 0, 'started': datetime.now(CET).isoformat(),
     }
     try:
         split = json.loads((BASE / 'dev_split_v1.json').read_text(encoding='utf-8'))
@@ -40,9 +40,9 @@ def main():
         manifest.update(status='fallido', error_type=type(exc).__name__)
     finally:
         manifest['duration_seconds'] = round(time.time() - started, 2)
-        manifest['finished'] = datetime.now(ZoneInfo('Europe/Madrid')).isoformat()
+        manifest['finished'] = datetime.now(CET).isoformat()
         (OUT / 'manifest.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
-        stamp = datetime.now(ZoneInfo('Europe/Madrid')).strftime('%Y-%m-%dT%H:%M CET')
+        stamp = datetime.now(CET).strftime('%Y-%m-%dT%H:%M CET')
         with (ROOT / 'AVISOS_CLAUDE.md').open('a', encoding='utf-8') as stream:
             stream.write(f"{stamp} | TAREA 03 paso 1 | {manifest['status']} | Gemini dev: {manifest.get('ok', 0)}/10 correctos; consultar manifiesto local. | data/facts/dev_v1/gemini_raw/manifest.json\n")
 
