@@ -6,7 +6,7 @@ Generar y evaluar documentos clínicos sintéticos oncológicos en español a pa
 
 ## Decisiones
 - Fuente principal CANTEMIST; tumores: mama, pulmón, colorrectal y otros; adultos.
-- Perfilador congelado como extractor local v1 (`v0.5.42r6b22`). Lote de 100 no es requisito; errores conocidos se documentan como limitaciones.
+- Perfilador v0.5.42r6b22 congelado; Claude acepta bloquearlo por versión ausente. TAREA 05 lo sustituye por extractor atómico extractor_hechos_v1, sin iterar el perfilador.
 - Muestra prevista: 60 casos (15 por estrato), 10 desarrollo/50 test; no ajustar con test.
 - T1 informe genérico primero; T2 nota de consulta y T3 anatomía patológica/radiología después.
 - Agentes/LLM no sustituyen revisión experta. D013 y `REORIENTACION_TFG_2026-12-02.md` sustituyen los planes previos en conflicto.
@@ -22,7 +22,7 @@ Generar y evaluar documentos clínicos sintéticos oncológicos en español a pa
 
 ## Recursos pendientes
 - Gemini dev terminado: 10/10 según aviso automático y confirmación de Claude. TAREA 04: local bloqueable por versión: script actual v0.5.46r6b35, no localizado v0.5.42r6b22; la cadena exige coincidencia exacta antes de ejecutar.
-- Decidir `llama3.1:8b` y `gemma2:9b` o `mistral:7b`, según hardware.
+- TAREA 05 preparada: esperar PID 17548; extracción qwen2.5:7b en 10 dev, comparaciones contra referencia, smoke T1 local 2 casos × zero/few/rag y evaluación automática sin juez. Avisos propios por paso, continuar ante fallos y detenerse tras lanzar.
 - Tiempo de Rubén para revisar 20 fichas y luego 20–30 documentos. Revisión clínica experta (~30) depende de tutores.
 - Plan: `PLAN_ACCION_TFG.md` v2.0. Estimación: 296 h total, 268 h restantes; cálculo provisional, no registro horario.
 
