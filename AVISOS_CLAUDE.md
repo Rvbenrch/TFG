@@ -1,0 +1,2 @@
+2026-12-02T23:15 CET | TAREA 02E | terminado | Leídos TAREA_02E_VERIFICACION_Y_CIERRE.md y VERIFICACION_CLAUDE_MUESTRA54.csv; runner PID 876 intacto y esperando a que termine antes de ejecutar el apartado 3. | TAREA_02E_VERIFICACION_Y_CIERRE.md; VERIFICACION_CLAUDE_MUESTRA54.csv; AVISOS_CLAUDE.md
+2026-12-02T23:23 CET | GitHub sync | terminado | Publicados en main los documentos metodológicos y el pipeline curado; los artefactos clínicos por caso permanecen locales. Commit f4b9210. | README.md; .gitignore; scripts/discovery; memoria/ESTADO_TFG.md

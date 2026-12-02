@@ -1,0 +1,24 @@
+# Local corpus, derived clinical data, and execution artifacts
+/data/
+/tmp/
+/memoria/contexto_tfg.jsonl
+/memoria/evidencias_snapshot*.json
+
+# User and machine configuration
+/.codex/
+/.vscode/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts
+**/__pycache__/
+*.py[cod]
+*.log
+*.csv
+*.jsonl
+*.html
+*.zip
+*.pdf
