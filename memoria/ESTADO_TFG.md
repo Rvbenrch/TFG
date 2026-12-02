@@ -21,7 +21,7 @@ Generar y evaluar documentos clínicos sintéticos oncológicos en español a pa
 - `REVISION_MUESTRA72.csv`, `VERIFICACION_CLAUDE_MUESTRA54.csv`, textos fuente, checkpoints y resultados caso por caso son locales. No se suben al repositorio público.
 
 ## Recursos pendientes
-- TAREA 03 paso 1 bloqueado: GEMINI_API_KEY ausente en el entorno; no se ha buscado ni solicitado. Modelo por defecto del CLI: gemini-3.1-flash-lite.
+- TAREA 03 paso 1: Rubén facilitó credencial temporal; preparado lanzamiento Gemini para los 10 dev, modelo gemini-3.1-flash-lite, sin cambiar prompt. Credencial solo en memoria.
 - Decidir `llama3.1:8b` y `gemma2:9b` o `mistral:7b`, según hardware.
 - Tiempo de Rubén para revisar 20 fichas y luego 20–30 documentos. Revisión clínica experta (~30) depende de tutores.
 - Plan: `PLAN_ACCION_TFG.md` v2.0. Estimación: 296 h total, 268 h restantes; cálculo provisional, no registro horario.
