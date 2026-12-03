@@ -93,7 +93,9 @@ def main():
     ap.add_argument("--generations"); ap.add_argument("--facts-dir"); ap.add_argument("--cantemist-zip")
     ap.add_argument("--judge"); ap.add_argument("--no-judge", action="store_true"); ap.add_argument("--out")
     ap.add_argument("--kappa", help="CSV ; con columnas etiqueta_juez y etiqueta_humano")
+    ap.add_argument("--doc-types", default="", help="p. ej. T1 o T1,T2 (vacío = todos)")
     a = ap.parse_args()
+    only = {x.strip() for x in a.doc_types.split(",") if x.strip()}
     if a.kappa:
         rows = list(csv.DictReader(open(a.kappa, encoding="utf-8-sig"), delimiter=";"))
         k, po = cohen_kappa([r["etiqueta_juez"] for r in rows], [r["etiqueta_humano"] for r in rows])
@@ -107,7 +109,7 @@ def main():
     gens = [json.loads(l) for l in Path(a.generations).read_text(encoding="utf-8").splitlines() if l.strip()]
     for g in gens:
         key = (g["case_id"], g["model"], g["strategy"], g["doc_type"])
-        if g.get("status") != "ok" or key in done: continue
+        if g.get("status") != "ok" or key in done or (only and g["doc_type"] not in only): continue
         facts = [f for f in fichas[g["case_id"]]["facts"] if f.get("status", "present") == "present"]
         rec = {k: g[k] for k in ("case_id", "stratum", "model", "strategy", "doc_type")}
         rec["auto"] = auto_metrics(g["text"], g["doc_type"], facts)
@@ -116,11 +118,13 @@ def main():
                 rec["judge_skipped"] = f"misma familia ({family(a.judge)}) que el generador"
             else:
                 rec["judge"] = a.judge
+                t0 = time.time()
                 try:
                     rec["coverage"], _ = judge_coverage(a.judge, facts, g["text"])
                     rec["claims"], _ = judge_claims(a.judge, texts[g["case_id"]], g["text"])
                 except Exception as e:
                     rec["judge_error"] = f"{type(e).__name__}: {e}"
+                rec["judge_seconds"] = round(time.time() - t0, 1)
         with out.open("a", encoding="utf-8") as f: f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(key, "ok", flush=True)
     rows = [json.loads(l) for l in out.read_text(encoding="utf-8").splitlines()]

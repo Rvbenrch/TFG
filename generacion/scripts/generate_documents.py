@@ -61,13 +61,18 @@ OPENAI_COMPAT = {  # backends con API compatible con OpenAI; clave siempre por v
     "openrouter": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions"),
 }
 
+THINKING_MODELS = {"qwen3", "deepseek-r1", "magistral"}
+
 def call_model(spec: str, system: str, user: str, max_tokens: int = 2048) -> tuple[str, dict]:
     backend, model = spec.split(":", 1)
     if backend == "ollama":
         host = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
-        r = _post(f"{host}/api/chat", {"model": model, "stream": False, "options": {"temperature": 0, "num_predict": max_tokens, "seed": 20261202, "num_ctx": 8192},
-                                        "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}, {})
-        return r["message"]["content"], {"prompt_tokens": r.get("prompt_eval_count"), "output_tokens": r.get("eval_count")}
+        body = {"model": model, "stream": False, "options": {"temperature": 0, "num_predict": max_tokens, "seed": 20261202, "num_ctx": 8192},
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+        if model.split(":")[0] in THINKING_MODELS: body["think"] = False  # sin razonamiento visible (qwen3, deepseek-r1)
+        r = _post(f"{host}/api/chat", body, {})
+        text = re.sub(r"<think>.*?</think>\s*", "", r["message"]["content"], flags=re.S)
+        return text, {"prompt_tokens": r.get("prompt_eval_count"), "output_tokens": r.get("eval_count")}
     if backend == "gemini":
         key = os.environ["GEMINI_API_KEY"]
         r = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",

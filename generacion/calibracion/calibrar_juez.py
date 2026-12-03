@@ -1,4 +1,7 @@
-"""Calibración preliminar del juez con las etiquetas humanas del smoke v1 (T1, 6 documentos).
+"""Calibración del juez con las etiquetas de referencia (Claude, sin revisión humana) del smoke v1 (T1).
+v2: admite varios --judge-jsonl y claves por generador (columna `modelo`; clave de errores case|strategy|modelo).
+Si falta `modelo` se asume ollama:qwen2.5:7b (formato v1). Los documentos del mismo
+familia que el juez no se juzgan y cuentan como pares faltantes.
 
 Uso:
   python calibrar_juez.py --judge-jsonl data/generation/smoke_v1/eval_juez_<modelo>_T1.jsonl \
@@ -18,18 +21,20 @@ def kappa(a, b):
     return (round((po - pe) / (1 - pe), 3) if pe < 1 else 1.0), round(po, 3)
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--judge-jsonl", required=True); ap.add_argument("--human-coverage", required=True)
+ap.add_argument("--judge-jsonl", required=True, nargs="+"); ap.add_argument("--human-coverage", required=True)
 ap.add_argument("--human-errors", required=True); ap.add_argument("--out", required=True)
 a = ap.parse_args()
 judge = {}
-for l in open(a.judge_jsonl, encoding="utf-8"):
-    r = json.loads(l)
-    if r.get("doc_type") == "T1": judge[(r["case_id"], r["strategy"])] = r
+QWEN = "ollama:qwen2.5:7b"
+for fn in a.judge_jsonl:
+    for l in open(fn, encoding="utf-8"):
+        r = json.loads(l)
+        if r.get("doc_type") == "T1" and r.get("status", "ok") == "ok": judge[(r["case_id"], r["strategy"], r.get("model", QWEN))] = r
 hum = list(csv.DictReader(open(a.human_coverage, encoding="utf-8-sig"), delimiter=";"))
 res = {"judge_file": a.judge_jsonl, "docs_judged": len(judge), "errors": {}}
 pairs, pairs_c, conf, missing = [], [], Counter(), 0
 for h in hum:
-    r = judge.get((h["case_id"], h["strategy"]))
+    r = judge.get((h["case_id"], h["strategy"], h.get("modelo") or QWEN))
     if not r or "coverage" not in r: missing += 1; continue
     j = r["coverage"]["labels"].get(h["fact_id"], "SIN_ETIQUETA")
     pairs.append((j, h["etiqueta_humano"])); conf[(h["etiqueta_humano"], j)] += 1
@@ -43,7 +48,9 @@ res["coverage_missing_pairs"] = missing
 errs = json.load(open(a.human_errors, encoding="utf-8")); hit = tot = 0; flagged_total = 0
 for key, lst in errs.items():
     if key.startswith("_"): continue
-    c, s = key.split("|"); r = judge.get((c, s))
+    parts = key.split("|"); c, s = parts[0], parts[1]; m = parts[2] if len(parts) > 2 else QWEN
+    r = judge.get((c, s, m))
+    if not r: res["errors"][key] = {"no_juzgado": True}; continue
     claims = (r or {}).get("claims", {}).get("claims", [])
     bad = [x for x in claims if x.get("etiqueta") in ("no_respaldada", "contradicha")]
     flagged_total += len(bad)
@@ -55,5 +62,6 @@ for key, lst in errs.items():
     res["errors"][key] = {"detalle": det, "juez_marcadas": len(bad), "juez_total": len(claims)}
 res["human_error_recall"] = {"detectados": hit, "total": tot, "recall": round(hit / tot, 3) if tot else None}
 res["judge_flagged_claims"] = flagged_total
+res["docs_with_human_labels_judged"] = len({(h["case_id"], h["strategy"], h.get("modelo") or QWEN) for h in hum} & set(judge))
 json.dump(res, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps({k: v for k, v in res.items() if k != "errors"}, ensure_ascii=False, indent=1))
