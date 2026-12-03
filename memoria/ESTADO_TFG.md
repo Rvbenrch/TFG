@@ -22,7 +22,7 @@ Generar y evaluar documentos clínicos sintéticos oncológicos en español a pa
 
 ## Recursos pendientes
 - Gemini dev terminado: 10/10 según aviso automático y confirmación de Claude. TAREA 04: local bloqueable por versión: script actual v0.5.46r6b35, no localizado v0.5.42r6b22; la cadena exige coincidencia exacta antes de ejecutar.
-- TAREA 05 preparada: esperar PID 17548; extracción qwen2.5:7b en 10 dev, comparaciones contra referencia, smoke T1 local 2 casos × zero/few/rag y evaluación automática sin juez. Avisos propios por paso, continuar ante fallos y detenerse tras lanzar.
+- TAREA 05 terminada con fallos: extractor 9/10; comparaciones y smoke T1 6/6 con evaluación automática completados. TAREA 06: smoke T2/T3 y evaluación automática; solo qwen2.5:7b y qwen2.5:3b instalados, sin juez de otra familia: omitir juez y segundo generador, sin descargas.
 - Tiempo de Rubén para revisar 20 fichas y luego 20–30 documentos. Revisión clínica experta (~30) depende de tutores.
 - Plan: `PLAN_ACCION_TFG.md` v2.0. Estimación: 296 h total, 268 h restantes; cálculo provisional, no registro horario.
 
