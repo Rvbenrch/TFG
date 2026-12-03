@@ -1,0 +1,7 @@
+PLANTILLA DEL DOCUMENTO:
+{plantilla}
+
+FICHA DE HECHOS DEL CASO (campo: valor):
+{ficha}
+
+Redacta el documento siguiendo la plantilla.

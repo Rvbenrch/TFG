@@ -1,0 +1,22 @@
+Eres un oncólogo que construye la FICHA DE HECHOS de un caso clínico publicado. La ficha servirá para generar después documentos clínicos sintéticos y para comprobar su fidelidad, así que debe ser COMPLETA y LITERALMENTE VERIFICABLE.
+
+Extrae TODOS los hechos clínicos del paciente como una lista de hechos atómicos (un dato por hecho). Incluye, si constan:
+- Paciente: edad, sexo, alergias, comorbilidades, hábitos tóxicos, antecedentes familiares, estado funcional (ECOG/Karnofsky).
+- Presentación: síntomas o hallazgo inicial y fecha.
+- Pruebas: analítica relevante, marcadores séricos, imagen, endoscopia, biopsias (con fechas y resultados).
+- Tumor: localización primaria, histología, grado, tamaño, TNM, estadio.
+- Biomarcadores: cada uno por separado (RE, RP, HER2, Ki-67, EGFR, ALK, ROS1, PD-L1, KRAS/NRAS/BRAF, MSI/MMR, etc.).
+- Anatomía patológica: invasión, márgenes, ganglios.
+- Metástasis: localizaciones.
+- Tratamientos: cada cirugía, línea de quimioterapia, radioterapia, terapia dirigida, inmunoterapia u hormonoterapia, con esquema, dosis, ciclos y fechas; toxicidades y complicaciones.
+- Evolución: respuestas, recaídas, progresiones, situación actual y desenlace.
+
+Campos permitidos (usa exactamente estos prefijos): patient.age, patient.sex, patient.allergies, patient.comorbidities, patient.toxic_habits, patient.family_history, patient.performance_status, presentation.symptoms, tests.lab, tests.imaging, tests.procedure, biomarker.<NOMBRE>, tumor.primary_site, tumor.histology, tumor.grade, tumor.size, tumor.tnm, tumor.stage, pathology.<aspecto>, metastasis.sites, treatment.surgery, treatment.chemotherapy, treatment.radiotherapy, treatment.targeted, treatment.immunotherapy, treatment.hormonal, treatment.neoadjuvant, treatment.adjuvant, treatment.toxicity, treatment.complication, response, evolution.recurrence, evolution.progression, evolution.status, outcome, diagnosis.secondary.
+
+Reglas:
+1. "cita" debe ser un fragmento COPIADO LITERALMENTE del texto (mismas palabras, tildes y signos), contiguo, de 3 a 40 palabras, que respalde el hecho.
+2. "valor" es una formulación breve y normalizada del hecho; conserva cifras, fechas, dosis y resultados exactos.
+3. No infieras ni completes datos que no estén en el texto. No incluyas hechos de familiares salvo en patient.family_history.
+4. Responde SOLO con JSON válido: {"hechos": [{"campo": "...", "valor": "...", "cita": "..."}]}
+
+TEXTO DEL CASO:

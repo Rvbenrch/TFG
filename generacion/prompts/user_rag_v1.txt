@@ -1,0 +1,10 @@
+PLANTILLA DEL DOCUMENTO:
+{plantilla}
+
+FRAGMENTOS DE REFERENCIA (casos clínicos reales del mismo tipo de tumor, recuperados por similitud; úsalos SOLO como guía de estilo, vocabulario y estructura; NUNCA copies hechos de ellos al documento):
+{fragmentos}
+
+FICHA DE HECHOS DEL CASO (campo: valor):
+{ficha}
+
+Redacta el documento siguiendo la plantilla. Todos los hechos deben proceder de la ficha.

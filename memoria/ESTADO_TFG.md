@@ -22,8 +22,8 @@ Generar y evaluar documentos clínicos sintéticos oncológicos en español a pa
 
 ## Recursos pendientes
 - Gemini dev terminado: 10/10 según aviso automático y confirmación de Claude. TAREA 04: local bloqueable por versión: script actual v0.5.46r6b35, no localizado v0.5.42r6b22; la cadena exige coincidencia exacta antes de ejecutar.
-- TAREA 05 terminada con fallos: extractor 9/10; comparaciones y smoke T1 6/6 con evaluación automática completados. TAREA 06: smoke T2/T3 y evaluación automática; solo qwen2.5:7b y qwen2.5:3b instalados, sin juez de otra familia: omitir juez y segundo generador, sin descargas.
-- Tiempo de Rubén para revisar 20 fichas y luego 20–30 documentos. Revisión clínica experta (~30) depende de tutores.
+- TAREA 05: extractor 9/10, smoke T1 6/6. TAREA 06 terminó T2/T3 (12) y evaluación automática; juez omitido por falta de otra familia. TAREA 07 autoriza cuatro descargas oficiales, Gemini paralelo, calibración preliminar y contraste en cinco dev; memoria gráfica declarada 512 MiB, sin NVIDIA.
+- TAREA 07 G0 Gemini 2.5 Flash funciona con clave de usuario (no persistida). Etiquetas llamadas HUMANAS son de Claude según su procedencia; locales por contener datos individuales. Pendiente revisión de Rubén/experto.
 - Plan: `PLAN_ACCION_TFG.md` v2.0. Estimación: 296 h total, 268 h restantes; cálculo provisional, no registro horario.
 
 - Protocolo vigente: cada proceso en segundo plano escribe su aviso final con try/finally. Vigilante de PID 876 terminó y escribió aviso. Pasos 4–5 de TAREA 03 cancelados por Claude; las salidas de los extractores se compararán con sus fichas de referencia. Esperar tras el aviso de lanzamiento.

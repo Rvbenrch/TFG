@@ -22,3 +22,7 @@ venv/
 *.html
 *.zip
 *.pdf
+
+# Case-level calibration labels and clinical error descriptions stay local.
+/generacion/calibracion/*.csv
+/generacion/calibracion/*.json

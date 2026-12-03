@@ -1,0 +1,11 @@
+PLANTILLA DEL DOCUMENTO:
+{plantilla}
+
+A continuación tienes {n_ejemplos} ejemplos de fichas y del documento correspondiente redactado por un oncólogo. Imita su estilo y su fidelidad a la ficha, no su contenido.
+
+{ejemplos}
+
+FICHA DE HECHOS DEL CASO A REDACTAR (campo: valor):
+{ficha}
+
+Redacta el documento siguiendo la plantilla.
