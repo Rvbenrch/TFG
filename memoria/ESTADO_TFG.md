@@ -27,3 +27,6 @@ Generar y evaluar documentos clínicos sintéticos oncológicos en español a pa
 - Plan: `PLAN_ACCION_TFG.md` v2.0. Estimación: 296 h total, 268 h restantes; cálculo provisional, no registro horario.
 
 - Protocolo vigente: cada proceso en segundo plano escribe su aviso final con try/finally. Vigilante de PID 876 terminó y escribió aviso. Pasos 4–5 de TAREA 03 cancelados por Claude; las salidas de los extractores se compararán con sus fichas de referencia. Esperar tras el aviso de lanzamiento.
+
+- TAREA 08 lanzada PID 7832: espera propia a TAREA 07 local (local.done/PID), calibración v2 de Claude, más modelos y contraste. Solo cinco archivos autorizados publicados; avisos por archivo, sin supervisión ni app Claude. Siguiente: esperar instrucciones.
+- Diagnóstico GPU: dispositivo NVIDIA PCI 1F9D corresponde a GTX 1650; controlador básico Microsoft con código 10. NVIDIA VRAM desconocida; 512 MiB eran de AMD integrada. Ollama 0.40.19 usa CPU; probable driver NVIDIA no operativo. Sin instalar/reiniciar; pendiente confirmación de Claude.
